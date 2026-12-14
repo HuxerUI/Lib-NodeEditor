@@ -1,0 +1,27 @@
+[package]
+namespace   = "huxerui"
+name        = "nodeeditor"
+version     = "0.1.0"
+standard    = "c++23"
+description = "Infinite canvas and controlled node graph editor for HuxerUI with arbitrary embedded Views, Bezier edges, viewport culling, and minimap."
+license     = "MIT"
+repo        = "https://github.com/HuxerUI/Lib-NodeEditor"
+
+[package.metadata.huxerui]
+library   = "HuxerUI::NodeEditor"
+name      = "nodeeditor"
+id        = "org.huxerui.lib.nodeeditor"
+namespace = "huxerui::nodeeditor"
+
+[dependencies]
+huxerui.huxerui = "0.7.0"
+
+[targets.huxerui_nodeeditor]
+kind = "lib"
+
+[lib]
+path = "modules/nodeeditor.cppm"
+
+[build]
+sources      = []
+include_dirs = ["include"]

@@ -1,0 +1,63 @@
+[package]
+name     = "example_nodeeditor"
+version  = "0.1.0"
+standard = "c++23"
+
+[package.metadata.huxerui]
+name = "HuxerUI NodeEditor Preview"
+id   = "org.huxerui.lib.nodeeditor.preview"
+
+[dependencies]
+huxerui.huxerui = "0.7.0"
+huxerui.nodeeditor = { path = "../.." }
+
+[targets.example_nodeeditor]
+kind = "app"
+main = "platform/linux/main.cpp"
+windows_subsystem = "windows"
+
+[target.'cfg(os = "windows")'.targets.example_nodeeditor]
+main = "platform/windows/main.cpp"
+
+[target.'cfg(os = "macos")'.targets.example_nodeeditor]
+main = "platform/macos/main.cpp"
+
+[target.'cfg(os = "ios")'.targets.example_nodeeditor]
+main = "platform/ios/App/main.mm"
+
+[target.'cfg(os = "emscripten")'.targets.example_nodeeditor]
+main = false
+
+[target.'cfg(env = "android")'.targets.example_nodeeditor]
+main = false
+
+[build]
+sources = []
+ios_deployment_target = "15.0"
+
+[target.'cfg(os = "ios")'.dependencies]
+llvm.compiler-rt-builtins = "22.1.8.6"
+
+[target.'cfg(os = "emscripten")'.abi]
+exceptions = true
+
+[target.aarch64-linux-android]
+cxx_runtime = "self-contained"
+runner = ["adb-run"]
+
+[target.x86_64-linux-android]
+cxx_runtime = "self-contained"
+runner = ["adb-run"]
+
+[target.aarch64-ios-sim]
+runner = ["simctl-run"]
+
+[target.aarch64-ios-sim.xlings.workspace]
+"xim:apple-simulator-tools" = "0.3.0"
+
+[profile]
+release-size        = { opt = "s", debug = false, ndebug = true, trim_paths = true }
+release-minsize     = { opt = "z", debug = false, ndebug = true, trim_paths = true }
+release-lto         = { opt = 2, debug = false, ndebug = true, trim_paths = true, lto = true }
+release-size-lto    = { opt = "s", debug = false, ndebug = true, trim_paths = true, lto = true }
+release-minsize-lto = { opt = "z", debug = false, ndebug = true, trim_paths = true, lto = true }

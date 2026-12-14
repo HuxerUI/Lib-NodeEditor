@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=nodeeditor Preview
+Exec=example_nodeeditor
+Icon=example_nodeeditor
+Categories=Utility;
+Terminal=false
