@@ -12,6 +12,13 @@ evaluation engine, type-coercion runtime, undo stack, or persistence format. The
 its graph snapshot, selection, and camera `Viewport`, and receives typed proposal events for every
 user interaction.
 
+## Showcase
+
+![The Diffusion Sampler moves across a five-node graph as its connections switch between curves, steps, and straight lines](docs/showcase/node-routing.webp)
+
+In [NodeEditor Studio](examples/preview), drag a node by its title bar to see the connections follow its ports.
+Switch between **Bezier**, **Step**, and **Straight** to compare routes without moving the nodes.
+
 ## Integration
 
 Use CMake 3.20 or later with an installed HuxerUI SDK (`find_package(HuxerUI CONFIG REQUIRED)`), or
