@@ -220,25 +220,32 @@ bool HasIncomingConnection(const ne::GraphSnapshot& graph, const std::string& no
 }
 
 ThemeDefinition BuildStudioTheme(bool dark) {
-  ThemeSpec spec = dark ? FlatDarkThemeSpec() : FlatLightThemeSpec();
+  ThemeSpec spec = dark ? HuxerDarkThemeSpec() : HuxerLightThemeSpec();
   const Color accent = dark ? Color::Rgb(124, 92, 250) : Color::Rgb(99, 102, 241);
   spec.colors.primary = accent;
   spec.colors.on_primary = Color::White();
 
-  ThemeDefinition theme = FlatThemeDefinition(spec);
+  ThemeDefinition theme = HuxerThemeDefinition(spec);
 
   ButtonStyle secondary_btn = ButtonStyle::Default();
-  secondary_btn.background = dark ? Color::Rgb(34, 41, 58) : Color::Rgb(236, 240, 247);
+  secondary_btn.normal.background = dark ? Color::Rgb(34, 41, 58) : Color::Rgb(236, 240, 247);
+  secondary_btn.normal.corner_radii = CornerRadii{7.0F};
+  secondary_btn.normal.shadow.reset();
+  secondary_btn.disabled.background = dark ? Color::Rgb(34, 41, 58, 0.45F) : Color::Rgb(226, 232, 240, 0.55F);
+  secondary_btn.disabled.foreground = dark ? Color::Rgb(148, 163, 184, 0.45F) : Color::Rgb(100, 116, 139, 0.55F);
   secondary_btn.label_style = {Font::System(12.0F).WithWeight(FontWeight::Medium),
                                dark ? Color::Rgb(226, 232, 240) : Color::Rgb(30, 41, 59)};
-  secondary_btn.disabled_background = dark ? Color::Rgb(34, 41, 58, 0.45F) : Color::Rgb(226, 232, 240, 0.55F);
-  secondary_btn.disabled_label = dark ? Color::Rgb(148, 163, 184, 0.45F) : Color::Rgb(100, 116, 139, 0.55F);
   secondary_btn.padding = EdgeInsets::Symmetric(11.0F, 6.0F);
   secondary_btn.minimum_height = 28.0F;
-  secondary_btn.corner_radii = CornerRadii{7.0F};
+  secondary_btn.indication.reset();
   theme.Set(secondary_btn);
 
   SegmentedButtonStyle seg = SegmentedButtonStyle::Default();
+  seg.track_background.reset();
+  seg.track_border.reset();
+  seg.track_padding = {};
+  seg.segment_corner_radii.reset();
+  seg.selected_shadow.reset();
   seg.background = dark ? Color::Rgb(25, 31, 44) : Color::Rgb(238, 242, 247);
   seg.selected_background = dark ? Color::Rgb(54, 66, 94) : Color::White();
   seg.label_style = {Font::System(11.5F).WithWeight(FontWeight::Medium),
@@ -250,19 +257,23 @@ ThemeDefinition BuildStudioTheme(bool dark) {
   seg.minimum_segment_width = 40.0F;
   seg.minimum_height = 28.0F;
   seg.corner_radii = CornerRadii{7.0F};
+  seg.indication.reset();
+  seg.selected_indication.reset();
   theme.Set(seg);
 
   ChipStyle chip = ChipStyle::Default();
-  chip.background = dark ? Color::Rgb(30, 37, 52) : Color::Rgb(238, 242, 247);
-  chip.selected_background = dark ? Color::Rgb(45, 55, 78) : Color::Rgb(224, 231, 255);
+  chip.normal.background = dark ? Color::Rgb(30, 37, 52) : Color::Rgb(238, 242, 247);
+  chip.normal.border = Border{dark ? Color::Rgb(148, 163, 184, 0.18F) : Color::Rgb(15, 23, 42, 0.10F), 1.0F};
+  chip.normal.corner_radii = CornerRadii{7.0F};
+  chip.selected.background = dark ? Color::Rgb(45, 55, 78) : Color::Rgb(224, 231, 255);
+  chip.selected.foreground = dark ? Color::Rgb(241, 245, 249) : Color::Rgb(67, 56, 202);
+  chip.selected.border = Border{dark ? Color::Rgb(124, 92, 250, 0.55F) : Color::Rgb(99, 102, 241, 0.45F), 1.0F};
   chip.label_style = {Font::System(12.0F).WithWeight(FontWeight::Medium),
                       dark ? Color::Rgb(203, 213, 225) : Color::Rgb(51, 65, 85)};
-  chip.selected_label = dark ? Color::Rgb(241, 245, 249) : Color::Rgb(67, 56, 202);
-  chip.border = {dark ? Color::Rgb(148, 163, 184, 0.18F) : Color::Rgb(15, 23, 42, 0.10F), 1.0F};
-  chip.selected_border = Border{dark ? Color::Rgb(124, 92, 250, 0.55F) : Color::Rgb(99, 102, 241, 0.45F), 1.0F};
   chip.padding = EdgeInsets::Symmetric(11.0F, 5.0F);
   chip.minimum_height = 28.0F;
-  chip.corner_radii = CornerRadii{7.0F};
+  chip.indication.reset();
+  chip.selected_indication.reset();
   theme.Set(chip);
 
   SliderStyle slider = SliderStyle::Default();
@@ -271,12 +282,14 @@ ThemeDefinition BuildStudioTheme(bool dark) {
   slider.inactive_track = dark ? Color::Rgb(148, 163, 184, 0.20F) : Color::Rgb(100, 116, 139, 0.22F);
   slider.active_track = accent;
   slider.thumb = Color::White();
+  slider.thumb_border = Border{accent, 1.5F};
   slider.thumb_width = 12.0F;
   slider.thumb_height = 12.0F;
   slider.hovered_thumb_width = 14.0F;
   slider.hovered_thumb_height = 14.0F;
   slider.pressed_thumb_width = 15.0F;
   slider.pressed_thumb_height = 15.0F;
+  slider.focus_ring.reset();
   theme.Set(slider);
 
   SwitchStyle sw = SwitchStyle::Default();
@@ -303,11 +316,13 @@ template <class Fn> View SubtleButton(std::string label, Fn&& on_click, bool dar
 
 template <class Fn> View PrimaryButton(std::string label, Fn&& on_click, bool dark) {
   ButtonStyle style = ButtonStyle::Default();
-  style.background = dark ? Color::Rgb(124, 92, 250) : Color::Rgb(99, 102, 241);
+  style.normal.background = dark ? Color::Rgb(124, 92, 250) : Color::Rgb(99, 102, 241);
+  style.normal.corner_radii = CornerRadii{7.0F};
+  style.normal.shadow.reset();
   style.label_style = {Font::System(12.0F).WithWeight(FontWeight::SemiBold), Color::White()};
   style.padding = EdgeInsets::Symmetric(12.0F, 6.0F);
   style.minimum_height = 28.0F;
-  style.corner_radii = CornerRadii{7.0F};
+  style.indication.reset();
   return Stack{
       ProvideEnvironment(
           style,
@@ -323,12 +338,14 @@ template <class Fn> View PrimaryButton(std::string label, Fn&& on_click, bool da
 
 template <class Fn> View DangerButton(std::string label, Fn&& on_click, bool dark) {
   ButtonStyle style = ButtonStyle::Default();
-  style.background = dark ? Color::Rgb(244, 63, 94, 0.14F) : Color::Rgb(244, 63, 94, 0.09F);
+  style.normal.background = dark ? Color::Rgb(244, 63, 94, 0.14F) : Color::Rgb(244, 63, 94, 0.09F);
+  style.normal.corner_radii = CornerRadii{7.0F};
+  style.normal.shadow.reset();
   style.label_style = {Font::System(12.0F).WithWeight(FontWeight::Medium),
                        dark ? Color::Rgb(253, 164, 175) : Color::Rgb(225, 29, 72)};
   style.padding = EdgeInsets::Symmetric(11.0F, 6.0F);
   style.minimum_height = 28.0F;
-  style.corner_radii = CornerRadii{7.0F};
+  style.indication.reset();
   const Border danger_border{dark ? Color::Rgb(244, 63, 94, 0.32F) : Color::Rgb(225, 29, 72, 0.24F), 1.0F};
   return Stack{
       ProvideEnvironment(

@@ -471,6 +471,9 @@ bool EditorSession::AdvanceFrame(const FrameInfo& frame, bool& needs_frame) {
 }
 
 bool EditorSession::HandleScrollInput(const ScrollInputEvent& event) {
+  if (event.phase == ScrollPhase::Cancel) {
+    return true;
+  }
   CancelCameraAnimation();
   const Viewport base = pending_viewport.value_or(config.viewport);
   const Point viewport_pos = has_viewport_geometry ? root_window_to_local.Apply(event.position) : event.position;
@@ -490,6 +493,10 @@ bool EditorSession::HandleScrollInput(const ScrollInputEvent& event) {
       pending_viewport = clamped;
       EmitViewport(clamped, ViewportChangeSource::WheelZoom, DragPhase::Committed);
     }
+    return true;
+  }
+
+  if (std::abs(event.delta_x) <= 1e-4F && std::abs(event.delta_y) <= 1e-4F) {
     return true;
   }
 

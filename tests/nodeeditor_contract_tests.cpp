@@ -206,8 +206,8 @@ void TestGraphQueriesStylesAndValidation() {
   Check(!sel.Empty() && sel.ContainsNode("a") && !sel.ContainsNode("b") && sel.ContainsEdge("e1"),
         "GraphSelection queries failed");
 
-  const ne::NodeEditorStyle light = ne::NodeEditorStyle::FromTheme(FlatLightThemeSpec());
-  const ne::NodeEditorStyle dark = ne::NodeEditorStyle::FromTheme(FlatDarkThemeSpec());
+  const ne::NodeEditorStyle light = ne::NodeEditorStyle::FromTheme(HuxerLightThemeSpec());
+  const ne::NodeEditorStyle dark = ne::NodeEditorStyle::FromTheme(HuxerDarkThemeSpec());
   Check(light != dark, "Light and dark theme styles must differ");
 
   const auto factory = [](const ne::NodeRenderContext& ctx) { return Text(ctx.Node().id); };

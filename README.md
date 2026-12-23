@@ -157,13 +157,13 @@ View WorkflowEditor() {
 ### Theme styling
 
 `NodeEditor` resolves `NodeEditorStyle` from the active composition `ThemeSpec` and `Environment`,
-adapting automatically to `FlatTheme`, `FlatDarkTheme`, `MaterialTheme`, and `MaterialDarkTheme`.
+adapting automatically to `HuxerTheme`, `HuxerDarkTheme`, `MaterialTheme`, and `MaterialDarkTheme`.
 Override tokens globally with `ThemeDefinition::Set()`, per subtree with `ProvideEnvironment()`, or
 per instance with `NodeEditor::Style()`:
 
 ```cpp
-ThemeDefinition theme = FlatDarkThemeDefinition();
-auto style = ne::NodeEditorStyle::FromTheme(FlatDarkThemeSpec());
+ThemeDefinition theme = HuxerDarkThemeDefinition();
+auto style = ne::NodeEditorStyle::FromTheme(HuxerDarkThemeSpec());
 style.edge_stroke_width = 2.5F;
 theme.Set(style);
 ```
@@ -211,7 +211,7 @@ layout, gesture, and event primitives, with zero platform-specific native depend
 
 The [preview app](examples/preview) demonstrates embedded `TextField`, `Slider`, and `Switch`
 controls inside nodes, live port wiring and edge reconnection, node resizing, Bezier/SmoothStep/Straight
-routing, grid snapping, minimap navigation, and Flat light/dark theme switching. From the preview
+routing, grid snapping, minimap navigation, and Huxer light/dark theme switching. From the preview
 directory:
 
 ```sh

@@ -78,7 +78,7 @@ std::shared_ptr<EmbeddedFixture> g_embedded_fixture;
               })
                   .OnNodesMoveRequested([fixture](const ne::NodesMoveEvent&) { ++fixture->move_events; })
                   .With(Grow());
-  return fixture->dark ? View(FlatDarkTheme{std::move(view)}) : View(FlatTheme{std::move(view)});
+  return fixture->dark ? View(HuxerDarkTheme{std::move(view)}) : View(HuxerTheme{std::move(view)});
 }
 
 struct CameraFixture {
@@ -95,7 +95,7 @@ std::shared_ptr<CameraFixture> g_camera_fixture;
   auto graph = UseState(MakeTwoNodeGraph());
   auto viewport = UseState(fixture->initial_vp);
   fixture->latest_vp = viewport.Get();
-  return FlatTheme{
+  return HuxerTheme{
       ne::NodeEditor(graph, viewport, [](const ne::NodeRenderContext& ctx) {
         return ne::NodeCard(ctx, ctx.Node().id);
       })
@@ -128,7 +128,7 @@ std::shared_ptr<EditFixture> g_edit_fixture;
   fixture->latest_graph = graph.Get();
   fixture->latest_selection = selection.Get();
 
-  return FlatTheme{
+  return HuxerTheme{
       ne::NodeEditor(graph, viewport, [](const ne::NodeRenderContext& ctx) {
         return ne::NodeCard(ctx, ctx.Node().id);
       })
@@ -191,7 +191,7 @@ std::shared_ptr<WireFixture> g_wire_fixture;
   fixture->latest_graph = graph.Get();
   fixture->latest_selection = selection.Get();
 
-  return FlatTheme{
+  return HuxerTheme{
       ne::NodeEditor(graph, viewport, [](const ne::NodeRenderContext& ctx) {
         return ne::NodeCard(ctx, ctx.Node().id);
       })
@@ -250,7 +250,7 @@ std::shared_ptr<CullingFixture> g_culling_fixture;
   fixture->controller = controller;
   fixture->latest_vp = viewport.Get();
 
-  return FlatTheme{
+  return HuxerTheme{
       ne::NodeEditor(graph, viewport, [](const ne::NodeRenderContext& ctx) {
         return ne::NodeCard(ctx, ctx.Node().id);
       })
@@ -363,6 +363,18 @@ void TestTrackpadPanModeAndMiddleMousePan() {
         "Plain scroll in TrackpadPanAndPinch mode must pan");
   Check(Approx(fixture->latest_vp.offset.x, -30.0F) && Approx(fixture->latest_vp.offset.y, -45.0F),
         "WheelPan offset mismatch");
+
+  const Point before_cancel = fixture->latest_vp.offset;
+  ui.SendScroll({.position = {300.0F, 240.0F}, .kind = ScrollInputKind::Gesture, .phase = ScrollPhase::Begin});
+  ui.SendScroll({.position = {300.0F, 240.0F},
+                 .delta_x = 80.0F,
+                 .delta_y = 80.0F,
+                 .kind = ScrollInputKind::Gesture,
+                 .phase = ScrollPhase::Cancel});
+  ui.Pump();
+  Check(Approx(fixture->latest_vp.offset.x, before_cancel.x, 0.5F) &&
+            Approx(fixture->latest_vp.offset.y, before_cancel.y, 0.5F),
+        "ScrollPhase::Cancel must discard any remaining scroll movement");
 
   ui.SendScroll({.position = {300.0F, 240.0F}, .delta_y = -120.0F, .modifiers = {.control = true}});
   ui.Pump();

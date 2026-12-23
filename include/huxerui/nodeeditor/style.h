@@ -121,8 +121,8 @@ struct InteractionOptions {
 /// ThemeDefinition::Set() or scoped via ProvideEnvironment(), or overridden per editor via
 /// NodeEditor::Style().
 /// @code{.cpp}
-/// huxerui::ThemeDefinition theme = huxerui::FlatDarkThemeDefinition();
-/// auto style = huxerui::nodeeditor::NodeEditorStyle::FromTheme(huxerui::FlatDarkThemeSpec());
+/// huxerui::ThemeDefinition theme = huxerui::HuxerDarkThemeDefinition();
+/// auto style = huxerui::nodeeditor::NodeEditorStyle::FromTheme(huxerui::HuxerDarkThemeSpec());
 /// style.edge_stroke_width = 2.5F;
 /// theme.Set(style);
 /// @endcode
@@ -175,7 +175,7 @@ struct NodeEditorStyle {
   static NodeEditorStyle Default();
 
   /// @brief Derives a complete NodeEditorStyle palette from a HuxerUI ThemeSpec.
-  /// @param theme Active light or dark ThemeSpec (Flat or Material).
+  /// @param theme Active light or dark ThemeSpec (Huxer or Material).
   /// @return Theme-adapted NodeEditorStyle value.
   static NodeEditorStyle FromTheme(const ThemeSpec& theme);
 
