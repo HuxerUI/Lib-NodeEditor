@@ -9,7 +9,7 @@ id   = "org.huxerui.lib.nodeeditor.preview"
 resources = "resources"
 
 [dependencies]
-huxerui.huxerui = "0.9.6"
+huxerui.huxerui = "0.9.7"
 huxerui.nodeeditor = { path = "../.." }
 
 [targets.example_nodeeditor]
