@@ -14,7 +14,7 @@ id        = "org.huxerui.lib.nodeeditor"
 namespace = "huxerui::nodeeditor"
 
 [dependencies]
-huxerui.huxerui = "0.9.5"
+huxerui.huxerui = "0.9.6"
 
 [targets.huxerui_nodeeditor]
 kind = "lib"

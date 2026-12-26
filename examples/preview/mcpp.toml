@@ -6,9 +6,10 @@ standard = "c++23"
 [package.metadata.huxerui]
 name = "HuxerUI NodeEditor Preview"
 id   = "org.huxerui.lib.nodeeditor.preview"
+resources = "resources"
 
 [dependencies]
-huxerui.huxerui = "0.9.5"
+huxerui.huxerui = "0.9.6"
 huxerui.nodeeditor = { path = "../.." }
 
 [targets.example_nodeeditor]
